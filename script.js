@@ -2,11 +2,13 @@
 // Récupération des pages
 const pages = document.querySelectorAll(".page");
 
-// Variables du compte à rebours
-let countdownInterval = null;
+// État du compte à rebours
 let countdownStarted = false;
+let countdownInterval = null;
 
-// Fonction pour changer de page
+
+// NAVIGATION ENTRE LES PAGES
+
 function showPage(pageId) {
 
     // Masquer toutes les pages
@@ -17,16 +19,18 @@ function showPage(pageId) {
     // Afficher la page sélectionnée
     document.getElementById(pageId).classList.add("active");
 
-    // Si on ouvre la page du cadeau
+    // Lancer le compte à rebours si nécessaire
     if (pageId === "regalo") {
         startCountdown();
     }
 }
 
-// Fonction du compte à rebours
+
+// COMPTE À REBOURS
+
 function startCountdown() {
 
-    // Éviter de relancer le compte à rebours
+    // Ne pas recommencer si le compte à rebours a déjà été lancé
     if (countdownStarted) {
         return;
     }
@@ -47,7 +51,7 @@ function startCountdown() {
 
         countdown.innerText = timeLeft;
 
-        // Lorsque le compte à rebours arrive à zéro
+        // Quand le compte à rebours arrive à zéro
         if (timeLeft <= 0) {
 
             clearInterval(countdownInterval);
