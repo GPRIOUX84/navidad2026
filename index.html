@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Un regalo para ti</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background-color: #f8f4ef;
+            color: #333;
+        }
+
+        /* MENU */
+
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            padding: 25px 6%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b76e79;
+        }
+
+        /* PAGES */
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 85px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* HOMEPAGE */
+
+        #homepage {
+            min-height: 100vh;
+            padding: 0;
+            background:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("assets/homepage.jpg") center/cover no-repeat;
+
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #homepage.active {
+            display: flex;
+        }
+
+        .hero-content {
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(35px, 6vw, 65px);
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* NOSOTROS */
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: normal;
+            margin: 45px 0 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        .photo-grid {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            padding-bottom: 60px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.3s;
+        }
+
+        .photo-grid img:hover {
+            transform: scale(1.02);
+        }
+
+        /* PALABRAS */
+
+        .message-container {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .message-card {
+            max-width: 700px;
+            text-align: center;
+            line-height: 2;
+            padding: 50px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .message-card h2 {
+            font-size: 38px;
+            font-weight: normal;
+            margin-bottom: 30px;
+            color: #b76e79;
+        }
+
+        .message-card p {
+            font-size: 18px;
+        }
+
+        /* TU REGALO */
+
+        .gift-container {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .gift-container h1 {
+            font-size: 42px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        #countdown {
+            font-size: 90px;
+            color: #b76e79;
+            margin: 20px 0;
+        }
+
+        #gift-reveal {
+            display: none;
+            max-width: 800px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        #gift-reveal img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        #gift-reveal p {
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+                padding: 20px 10px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+                width: 92%;
+                gap: 10px;
+            }
+
+            .photo-grid img {
+                height: 190px;
+            }
+
+            .message-card {
+                padding: 30px 20px;
+            }
+
+            .message-card h2 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU -->
+
+    <nav>
+        <a onclick="showPage('homepage')">Home</a>
+        <a onclick="showPage('nosotros')">Nosotros</a>
+        <a onclick="showPage('palabras')">Some palabras</a>
+        <a onclick="showPage('regalo')">Tu regalo</a>
+    </nav>
+
+
+    <!-- PAGE 1 : HOMEPAGE -->
+
+    <section id="homepage" class="page active">
+
+        <div class="hero-content">
+
+            <h1>Quieres conocer tu regalo ?</h1>
+
+            <p>Este website te lo dira.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 2 : NOSOTROS -->
+
+    <section id="nosotros" class="page">
+
+        <h1 class="section-title">Nosotros</h1>
+
+        <p class="section-subtitle">
+            Algunos recuerdos de nuestra historia.
+        </p>
+
+        <div class="photo-grid">
+
+            <img src="assets/nosotros-1.jpg" alt="Nuestro recuerdo 1">
+            <img src="assets/nosotros-2.jpg" alt="Nuestro recuerdo 2">
+            <img src="assets/nosotros-3.jpg" alt="Nuestro recuerdo 3">
+            <img src="assets/nosotros-4.jpg" alt="Nuestro recuerdo 4">
+            <img src="assets/nosotros-5.jpg" alt="Nuestro recuerdo 5">
+            <img src="assets/nosotros-6.jpg" alt="Nuestro recuerdo 6">
+            <img src="assets/nosotros-7.jpg" alt="Nuestro recuerdo 7">
+            <img src="assets/nosotros-8.jpg" alt="Nuestro recuerdo 8">
+            <img src="assets/nosotros-9.jpg" alt="Nuestro recuerdo 9">
+            <img src="assets/nosotros-10.jpg" alt="Nuestro recuerdo 10">
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 3 : SOME PALABRAS -->
+
+    <section id="palabras" class="page">
+
+        <div class="message-container">
+
+            <div class="message-card">
+
+                <h2>Some palabras de tu novio</h2>
+
+                <p>
+                    Je veux te dire à quel point tu es spéciale pour moi. Depuis le moment où nous nous sommes rencontrés, tu as apporté tant de joie et de bonheur dans ma vie. Ton sourire illumine mes journées et ton amour me rend meilleur chaque jour.
+                    <br><br>
+                    Même dans les moments difficiles, ta présence me réconforte et me donne la force de continuer. Je suis tellement reconnaissant pour chaque instant que nous partageons ensemble.
+                    <br><br>
+                    Te quiero mucho.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 4 : TU REGALO -->
+
+    <section id="regalo" class="page">
+
+        <div class="gift-container">
+
+            <h1>Tu regalo</h1>
+
+            <p id="gift-intro">
+                ¿Estás preparada?
+            </p>
+
+            <div id="countdown">10</div>
+
+            <div id="gift-reveal">
+
+                <img src="assets/regalo.jpg" alt="Tu regalo">
+
+                <p>
+                    ¡Sorpresa! Este es tu regalo, no el juego, la sonrisa. Voy a darte este regalo por toda tu vida.
+                    <br>
+                    Pero tienes un otro regalo, peroooooo vas a esperar un poquito, porque yo quiero darte este regalo de mano a mano y besarte despues.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
