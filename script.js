@@ -69,3 +69,23 @@ function startCountdown() {
 
     }, 1000);
 }
+const music = document.getElementById("background-music");
+const musicButton = document.getElementById("music-button");
+
+let musicPlaying = false;
+
+musicButton.addEventListener("click", async () => {
+    if (!musicPlaying) {
+        try {
+            await music.play();
+            musicPlaying = true;
+            musicButton.textContent = "♫ Musique ON";
+        } catch (error) {
+            console.error("Impossible de lancer la musique :", error);
+        }
+    } else {
+        music.pause();
+        musicPlaying = false;
+        musicButton.textContent = "♫ Musique OFF";
+    }
+});
